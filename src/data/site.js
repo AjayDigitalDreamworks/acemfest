@@ -56,6 +56,59 @@ export const registrationFees = {
 export const prizeNote =
   "If the participation is less than 4 (teams or individuals as per event) in any event, then only the winner will be awarded a cash prize. There will be no cash prize for the runner-up.";
 
+// Placeholder contact & organizer details. Replace with official details when ready.
+export const contactInfo = {
+  email: "vivrti2k27@acem.edu.in",
+  phone: "+91 98765 43210",
+  address:
+    "Aravali College of Engineering and Management, Jasana-Tigaon Road, Greater Faridabad, Haryana 121101",
+  deskHours: "Mon - Sat · 9:30 AM - 4:30 PM",
+  organizers: [
+    {
+      name: "Aarav Sharma",
+      role: "Overall Fest Coordinator",
+      committee: "CORE COMMITTEE",
+      phone: "+91 98765 43211",
+      email: "coordinator.vivrti@acem.edu.in",
+    },
+    {
+      name: "Priya Verma",
+      role: "Cultural & Rhythm Head",
+      committee: "RHYTHM",
+      phone: "+91 98765 43212",
+      email: "rhythm.vivrti@acem.edu.in",
+    },
+    {
+      name: "Rohan Mehta",
+      role: "Technical Events Head",
+      committee: "TECHNICAL",
+      phone: "+91 98765 43213",
+      email: "tech.vivrti@acem.edu.in",
+    },
+    {
+      name: "Ananya Gupta",
+      role: "Creative & Dramatics Head",
+      committee: "CREATIVE & DRAMATICS",
+      phone: "+91 98765 43214",
+      email: "creative.vivrti@acem.edu.in",
+    },
+    {
+      name: "Kabir Malhotra",
+      role: "Literary Events Head",
+      committee: "LITERARY",
+      phone: "+91 98765 43215",
+      email: "literary.vivrti@acem.edu.in",
+    },
+    {
+      name: "Neha Singh",
+      role: "Registrations & Helpdesk",
+      committee: "PARTICIPANT DESK",
+      phone: "+91 98765 43216",
+      email: "registrations.vivrti@acem.edu.in",
+    },
+  ],
+};
+
 // Replace each registrationUrl with the corresponding Google Form URL.
 // Leave it empty until the official form is ready.
 export const events = [

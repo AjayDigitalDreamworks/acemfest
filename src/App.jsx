@@ -45,6 +45,8 @@ import {
   Briefcase,
   Trophy,
   Download,
+  Phone,
+  User,
 } from "lucide-react";
 import {
   site,
@@ -52,6 +54,7 @@ import {
   eventCategories,
   registrationFees,
   prizeNote,
+  contactInfo,
   gallery,
 } from "./data/site";
 
@@ -999,20 +1002,86 @@ function ContactPage() {
           <MapPin />
           <span>HOST INSTITUTION</span>
           <h3>{site.college}</h3>
-          <p>Faridabad, Haryana, India</p>
-          <span className={`contact-muted`}>
-            Organiser email and phone details will be published when officially
-            confirmed.
+          <p>{contactInfo.address}</p>
+          <span className={`contact-meta`}>
+            <Clock3 size={14} /> {contactInfo.deskHours}
           </span>
         </div>
+        <div className={`contact-card`}>
+          <Mail />
+          <span>OFFICIAL EMAIL</span>
+          <h3>{contactInfo.email}</h3>
+          <p>
+            Write to us for event queries, registrations, college invites and
+            sponsorship collaborations.
+          </p>
+          <a
+            className={`button button-ghost`}
+            href={`mailto:${contactInfo.email}`}
+          >
+            Send email <ArrowUpRight size={16} />
+          </a>
+        </div>
+        <div className={`contact-card`}>
+          <Phone />
+          <span>FEST HELPLINE</span>
+          <h3>{contactInfo.phone}</h3>
+          <p>
+            Reach the campus helpdesk during working hours for quick assistance
+            with participation or travel.
+          </p>
+          <a
+            className={`button button-ghost`}
+            href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
+          >
+            Call helpdesk <Phone size={15} />
+          </a>
+        </div>
       </div>
+
+      <div className={`organizers-section`}>
+        <div className={`category-header`}>
+          <div>
+            <span className={`event-category`}>ORGANISING TEAM</span>
+            <h3>Committee &amp; Organizer Contacts</h3>
+            <p>
+              Connect directly with the committee leads for category-specific
+              queries and coordination.
+            </p>
+          </div>
+        </div>
+        <div className={`organizers-grid`}>
+          {contactInfo.organizers.map((person) => (
+            <article className={`organizer-card`} key={person.name}>
+              <div className={`register-card-icon`}>
+                <User />
+              </div>
+              <div className={`organizer-body`}>
+                <small>{person.committee}</small>
+                <h4>{person.name}</h4>
+                <p>{person.role}</p>
+                <div className={`organizer-links`}>
+                  <a href={`tel:${person.phone.replace(/\s+/g, "")}`}>
+                    <Phone size={13} /> {person.phone}
+                  </a>
+                  <a href={`mailto:${person.email}`}>
+                    <Mail size={13} /> {person.email}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
       <div className={`contact-bottom`}>
         <Megaphone />
         <div>
-          <b>Are you part of the organising team?</b>
+          <b>Sponsorships, collaborations &amp; volunteer enquiries</b>
           <p>
-            Share approved contact details, sponsor enquiries and volunteer
-            information to add them to this page.
+            Interested in partnering with VIVRTI 2K27 or joining the student
+            organising team? Reach out at{" "}
+            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>.
           </p>
         </div>
       </div>
