@@ -4,6 +4,7 @@ export const site = {
   month: "February 2027",
   dateLabel: "DATE TO BE ANNOUNCED",
   instagram: "https://instagram.com/vivrti2k27",
+  rulebookUrl: "/assets/VIVRTI%202K27%20EASTOPIA%20rule%20book.pdf",
   tagline: "Beyond The Ordinary. Into The Extraordinary.",
 };
 

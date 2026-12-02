@@ -44,6 +44,7 @@ import {
   Cpu,
   Briefcase,
   Trophy,
+  Download,
 } from "lucide-react";
 import {
   site,
@@ -539,6 +540,38 @@ function AboutPage() {
   );
 }
 
+function RulebookBanner() {
+  return (
+    <div className={`download-note`}>
+      <BookOpen />
+      <div>
+        <b>Official Event Rulebook (PDF)</b>
+        <p>
+          View or download the official VIVRTI 2K27 Eastopia rulebook for
+          complete event rules, eligibility, team sizes and judging guidelines.
+        </p>
+      </div>
+      <div className={`download-actions`}>
+        <a
+          className={`button button-ghost`}
+          href={site.rulebookUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          View PDF <ExternalLink size={15} />
+        </a>
+        <a
+          className={`button button-primary`}
+          href={site.rulebookUrl}
+          download="VIVRTI 2K27 EASTOPIA rule book.pdf"
+        >
+          Download <Download size={15} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function EventsPage() {
   return (
     <PageShell
@@ -556,6 +589,7 @@ function EventsPage() {
       </div>
       <EventGrid />
       <RegistrationFeesPanel />
+      <RulebookBanner />
     </PageShell>
   );
 }
@@ -563,11 +597,11 @@ function EventsPage() {
 const guidelines = [
   [
     "Before you register",
-    "Read the event description and the official event-specific rules once they are published. Make sure the details you submit in the registration form are accurate.",
+    "Read the event description and the official VIVRTI 2K27 Eastopia rulebook before submitting your entry. Make sure the details you submit in the registration form are accurate.",
   ],
   [
     "Team and solo entries",
-    "Some activities may allow individual or group participation. The permitted format, team size and eligibility will be specified in each event’s official rules.",
+    "Some activities may allow individual or group participation. The permitted format, team size and eligibility are specified in the official rulebook.",
   ],
   [
     "On the event day",
@@ -597,9 +631,9 @@ function GuidelinesPage() {
       <div className={`notice-strip`}>
         <ShieldCheck />
         <span>
-          <b>Important:</b> These are general visitor and participant pointers.
-          Final event rules, eligibility, team sizes, judging criteria and
-          reporting times will be announced by the organisers.
+          <b>Important:</b> Check the official rulebook below for event-wise
+          rules, eligibility, team sizes and judging criteria, alongside these
+          general participant guidelines.
         </span>
       </div>
       <div className={`guide-list`}>
@@ -619,17 +653,7 @@ function GuidelinesPage() {
           <b>Prize Note:</b> {prizeNote}
         </span>
       </div>
-      <div className={`download-note`}>
-        <BookOpen />
-        <div>
-          <b>Event-wise rulebook</b>
-          <p>
-            Official rulebooks and downloadable documents will be added here
-            once they are approved and available.
-          </p>
-        </div>
-        <span className={`status-pill`}>COMING SOON</span>
-      </div>
+      <RulebookBanner />
     </PageShell>
   );
 }
@@ -815,7 +839,7 @@ const faqs = [
   ],
   [
     "Are event rules available?",
-    "General participant guidance is available on the Guidelines page. Official event-wise rules and eligibility details are still to be announced.",
+    "Yes. The official VIVRTI 2K27 Eastopia rulebook PDF is available to view and download on the Guidelines, Events and Register pages.",
   ],
   [
     "Where can I get the latest updates?",
@@ -846,6 +870,7 @@ function RegisterPage() {
         </span>
       </div>
       <RegistrationFeesPanel />
+      <RulebookBanner />
       <div className={`register-catalog`}>
         <CategoryTabs
           activeCategory={activeCategory}
